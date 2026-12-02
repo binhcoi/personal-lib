@@ -2,7 +2,6 @@ export const MEDIA_LABELS = {
   book: "Book",
   film: "Film",
   series: "Series",
-  music: "Album",
   game: "Game",
 };
 export const STATE_LABELS = {
@@ -19,8 +18,6 @@ export const DETAIL_LABELS = {
   studio: "Studio",
   seasons: "Seasons",
   episodes: "Episodes",
-  tracks: "Tracks",
-  label: "Label",
   platform: "Platform",
   edition: "Edition",
 };
@@ -116,8 +113,6 @@ export function itemSummary(item) {
     return details.seasons
       ? `${details.seasons} ${details.seasons === 1 ? "season" : "seasons"}`
       : "Series";
-  if (item.kind === "music")
-    return details.tracks ? `${details.tracks} tracks` : "Album";
   return details.platform || "Game";
 }
 

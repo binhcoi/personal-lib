@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "personal-lib"
 version = "0.1.0"
-description = "A private catalog for books, films, series, music, and games"
+description = "A private catalog for books, films, series, and games"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}

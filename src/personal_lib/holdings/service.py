@@ -6,7 +6,6 @@ FORMATS = {
     "book": ("Paperback", "Hardcover", "Ebook", "Audiobook"),
     "film": ("Blu-ray", "DVD", "Digital", "VHS"),
     "series": ("Blu-ray", "DVD", "Digital"),
-    "music": ("Vinyl", "CD", "Digital", "Cassette"),
     "game": ("Physical", "Digital", "Cartridge"),
 }
 CONDITIONS = ("New", "Very good", "Good", "Fair", "Worn", "Not applicable")

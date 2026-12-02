@@ -1,6 +1,6 @@
 # Personal Lib
 
-A local catalog for books, films, series, music, and games.
+A local catalog for books, films, series, and games.
 
 Personal Lib separates a work's metadata from the copies you own. Keep a title
 on a wishlist without owning it, track reading/viewing/playing status, rate it,
@@ -53,7 +53,7 @@ Run `python3 scripts/dev_setup.py --help` for descriptions.
 
 ## Around the library
 
-**All titles** combines books, films, series, music albums, and games. Filter by
+**All titles** combines books, films, series, and games. Filter by
 media type or status, search across titles, creators, and tags, sort by title,
 year, rating, or date added, and switch between cover and list views. Favourites
 and wishlist flags are independent of status and copy ownership.
@@ -69,7 +69,6 @@ colour palettes.
 | Book | Pages, ISBN, publisher, language | Paperback, Hardcover, Ebook, Audiobook |
 | Film | Runtime, studio, language | Blu-ray, DVD, Digital, VHS |
 | Series | Seasons, episodes, studio, language | Blu-ray, DVD, Digital |
-| Music | Tracks, runtime, label, language | Vinyl, CD, Digital, Cassette |
 | Game | Platform, edition, studio, language | Physical, Digital, Cartridge |
 
 **Owned copies** records format, location, condition, acquisition date, a free-text

@@ -4,7 +4,6 @@ import {
   BookOpen,
   Check,
   Clapperboard,
-  Disc3,
   Gamepad2,
   Loader2,
   Search,
@@ -16,7 +15,6 @@ export const mediaIcons = {
   book: BookOpen,
   film: Clapperboard,
   series: Tv2,
-  music: Disc3,
   game: Gamepad2,
 };
 

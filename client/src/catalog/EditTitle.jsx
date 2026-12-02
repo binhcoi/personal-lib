@@ -149,7 +149,7 @@ export default function EditTitle({
                 maxLength={200}
                 value={draft.title}
                 onChange={(e) => change("title", e.target.value)}
-                placeholder="Title of the book, film, album…"
+                placeholder="Title of the book, film, series, or game…"
               />
             </InputField>
             <InputField label="Subtitle">
@@ -167,7 +167,7 @@ export default function EditTitle({
                   setCreators(e.target.value);
                   setDirty(true);
                 }}
-                placeholder="Author, director, artist, or developer"
+                placeholder="Author, director, studio, or developer"
               />
             </InputField>
             <div className="lib-form-two">

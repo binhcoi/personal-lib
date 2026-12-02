@@ -52,18 +52,24 @@ class CatalogTest(LibraryCase):
             ("book", {"pages": 100}),
             ("film", {"runtime": 90}),
             ("series", {"seasons": 2, "episodes": 12}),
-            ("music", {"tracks": 9}),
             ("game", {"platform": "Demo desktop"}),
         ]
         for kind, details in cases:
             with self.subTest(kind=kind):
                 item = self.title(kind=kind, details=details)
                 self.assertEqual(item["details"], details)
-        self.assertEqual(len(self.catalog.all()), 5)
+        self.assertEqual(len(self.catalog.all()), 4)
 
     def test_unknown_metadata_is_rejected(self):
         with self.assertRaises(CatalogProblem):
             self.title(kind="film", details={"pages": 100})
+
+    def test_music_cannot_be_added_or_used_as_a_filter(self):
+        with self.assertRaises(CatalogProblem):
+            self.title(kind="music", details={})
+        with self.assertRaises(CatalogProblem):
+            self.catalog.all(kind="music")
+        self.assertEqual(self.catalog.all(), [])
 
     def test_search_combines_words_across_fields(self):
         self.title(title="Demo orchard", tags=["quiet", "fiction"])
@@ -144,7 +150,7 @@ class HoldingsAndCollectionsTest(LibraryCase):
     def test_format_matches_media_type(self):
         item = self.title()
         with self.assertRaises(CatalogProblem):
-            self.holdings.save(item["id"], {"format": "Vinyl"})
+            self.holdings.save(item["id"], {"format": "Blu-ray"})
 
     def test_invalid_copy_dates_rejected(self):
         item = self.title()
@@ -227,8 +233,17 @@ class FileTransferTest(LibraryCase):
 
     def test_dry_run_does_not_persist_anything(self):
         report = self.files.load(sample_catalog(), dry_run=True)
-        self.assertEqual(report["counts"]["titles"], 20)
+        self.assertEqual(report["counts"]["titles"], 16)
         self.assertTrue(self.database.empty())
+
+    def test_music_import_is_rejected_without_changing_existing_records(self):
+        self.title()
+        before = self.files.export()
+        document = sample_catalog()
+        document["titles"][-1].update(kind="music", details={})
+        with self.assertRaises(CatalogProblem):
+            self.files.load(document, replace=True)
+        self.assertEqual(self.files.export(), before)
 
     def test_late_import_conflict_rolls_back(self):
         document = sample_catalog()
@@ -262,7 +277,7 @@ class FileTransferTest(LibraryCase):
         self.title()
         self.assertFalse(seed(self.database))
         self.assertTrue(seed(self.database, reset=True))
-        self.assertEqual(len(self.catalog.all()), 20)
+        self.assertEqual(len(self.catalog.all()), 16)
 
     def test_validate_checks_collection_fields(self):
         document = sample_catalog()
@@ -286,6 +301,18 @@ class HttpAndCommandTest(LibraryCase):
             ).status_code,
             403,
         )
+
+    def test_session_and_api_only_offer_supported_media(self):
+        session = self.client.get("/api/session").get_json()
+        for key in ("kinds", "fields", "formats"):
+            self.assertEqual(set(session[key]), {"book", "film", "series", "game"})
+        response = self.client.post(
+            "/api/titles",
+            json={"title": "Demo unsupported album", "kind": "music"},
+            headers=self.headers,
+        )
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(self.catalog.all(), [])
 
     def test_http_title_copy_collection_flow(self):
         response = self.client.post(

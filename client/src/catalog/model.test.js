@@ -67,8 +67,8 @@ test("media summaries use medium-specific units", () => {
   assert.equal(itemSummary(items[0]), "200 pages");
   assert.equal(itemSummary(items[1]), "90 min");
   assert.equal(
-    itemSummary({ kind: "music", details: { tracks: 12 } }),
-    "12 tracks",
+    itemSummary({ kind: "series", details: { seasons: 2 } }),
+    "2 seasons",
   );
 });
 test("drafts do not modify the loaded metadata", () => {

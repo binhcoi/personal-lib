@@ -66,7 +66,7 @@ def table(rows, fields):
 def arguments():
     root = argparse.ArgumentParser(
         prog="personal-lib",
-        description="Catalog books, films, series, music, and games locally.",
+        description="Catalog books, films, series, and games locally.",
     )
     root.add_argument("--db", help="Path to a separate library database")
     commands = root.add_subparsers(dest="command", required=True)

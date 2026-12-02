@@ -87,9 +87,28 @@ def main():
                     expect(
                         page.get_by_role("heading", name="Your own little universe.")
                     ).to_be_visible()
+                    expect(page.locator(".media-tile")).to_have_count(16)
+                    expect(
+                        page.get_by_role("button", name="Music", exact=False)
+                    ).to_have_count(0)
+                    for kind, label in (
+                        ("book", "Book"),
+                        ("film", "Film"),
+                        ("series", "Series"),
+                        ("game", "Game"),
+                    ):
+                        cover = page.locator(f".media-cover.{kind}").first
+                        expect(cover.locator(".cover-type")).to_have_text(label)
+                        expect(cover.locator(".cover-symbol")).to_be_visible()
+                        if options.screenshots:
+                            cover.screenshot(path=str(captures / f"cover-{kind}.png"))
                     if options.screenshots:
+                        page.mouse.move(0, 0)
+                        page.evaluate("window.scrollTo(0, 0)")
                         page.screenshot(
-                            path=str(captures / "library-desktop.png"), full_page=True
+                            path=str(captures / "library-desktop.png"),
+                            full_page=True,
+                            animations="disabled",
                         )
                     page.get_by_role("button", name="Books 6", exact=True).click()
                     expect(page.locator(".media-tile")).to_have_count(6)
@@ -169,6 +188,19 @@ def main():
                             page.goto(address + "/#" + route)
                             page.locator(".library-main").wait_for()
                             page.wait_for_timeout(100)
+                            if route == "/library":
+                                for kind in ("book", "film", "series", "game"):
+                                    cover = page.locator(f".media-cover.{kind}").first
+                                    expect(cover.locator(".cover-type")).to_be_visible()
+                                    symbol = cover.locator(".cover-symbol").bounding_box()
+                                    assert symbol and symbol["height"] >= 16, (
+                                        f"Category symbol too small at {width}: {kind}"
+                                    )
+                                if options.screenshots and width in (390, 320):
+                                    page.screenshot(
+                                        path=str(captures / f"library-{width}.png"),
+                                        full_page=True,
+                                    )
                             overflow = page.evaluate(
                                 "Array.from(document.querySelectorAll('main *')).filter(e => e.getBoundingClientRect().right > innerWidth + 1).map(e => ({tag: e.tagName, class: e.className, right: e.getBoundingClientRect().right})).slice(0, 5)"
                             )
@@ -184,6 +216,9 @@ def main():
                         )
                     page.get_by_role("button", name="Edit details", exact=True).click()
                     expect(page.get_by_role("dialog")).to_be_visible()
+                    expect(
+                        page.get_by_label("Media type", exact=True).locator("option")
+                    ).to_have_count(4)
                     assert page.get_by_role("dialog").evaluate(
                         "e => e.scrollWidth <= e.clientWidth"
                     ), "Title editor overflows on mobile"

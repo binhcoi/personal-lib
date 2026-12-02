@@ -7,7 +7,6 @@ KINDS = {
     "book": "Books",
     "film": "Films",
     "series": "Series",
-    "music": "Music",
     "game": "Games",
 }
 STATES = ("planned", "active", "completed")
@@ -24,12 +23,6 @@ DETAILS = {
         "seasons": "number",
         "episodes": "number",
         "studio": "text",
-        "language": "text",
-    },
-    "music": {
-        "tracks": "number",
-        "runtime": "number",
-        "label": "text",
         "language": "text",
     },
     "game": {
@@ -113,7 +106,7 @@ def clean_title(data):
     state = data.get("state", "planned")
     if state not in STATES:
         raise CatalogProblem(
-            "Choose a valid reading, watching, listening, or playing status.", "state"
+            "Choose a valid reading, watching, or playing status.", "state"
         )
     palette = data.get("palette", "amber")
     if palette not in PALETTES:

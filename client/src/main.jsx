@@ -54,8 +54,8 @@ function LibraryHelp({ close }) {
     <Modal heading="A library of your own" close={close}>
       <div className="lib-modal-body library-help">
         <p>
-          Personal Lib keeps books, films, series, music, and games together in
-          a local catalog.
+          Personal Lib keeps books, films, series, and games together in a local
+          catalog.
         </p>
         <h3>Titles and copies</h3>
         <p>

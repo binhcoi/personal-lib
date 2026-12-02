@@ -22,7 +22,7 @@ export function CollectionIndex({ data, edit, mutate, busy }) {
           <p className="lib-kicker">A PLACE FOR EVERYTHING YOU LOVE</p>
           <h1>Your collections</h1>
           <p>
-            Put your own connections between books, screens, sounds, and games.
+            Put your own connections between books, films, series, and games.
           </p>
         </div>
         <Action icon={Plus} tone="accent" onClick={() => edit({})}>

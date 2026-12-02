@@ -58,7 +58,7 @@ export default function Browse({
       ? "FAVOURITES"
       : mode === "wishlist"
         ? "SOMETHING TO LOOK FORWARD TO"
-        : "BOOKS. FILMS. MUSIC. AND EVERYTHING BETWEEN.";
+        : "BOOKS. FILMS. SERIES. GAMES.";
   return (
     <>
       <div className="catalog-heading">
@@ -69,7 +69,7 @@ export default function Browse({
             {collection?.description ||
               (mode === "wishlist"
                 ? "Keep a place for the discoveries you want to bring home."
-                : "A shelf for every story, sound, and world worth keeping.")}
+                : "A shelf for every story and world worth keeping.")}
           </p>
         </div>
         <div className="catalog-heading-actions">
@@ -287,7 +287,7 @@ export default function Browse({
         >
           {data.titles.length
             ? "Try another search or filter, or add a title to this collection."
-            : "Start with a book, film, series, album, or game."}
+            : "Start with a book, film, series, or game."}
         </Blank>
       )}
     </>
