@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="240" viewBox="0 0 160 240">
+  <rect width="160" height="240" rx="12" fill="#4b425e"/>
+  <rect x="8" y="8" width="144" height="224" rx="9" fill="#817591"/>
+  <text x="80" y="43" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#eee4e6">DEMO SERIES</text>
+  <g fill="none" stroke="#eee4e6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M65 75l15 15 15-15M35 90h90v64H35zM68 166h24"/>
+    <path d="M40 186h20M70 186h20M100 186h20" stroke-width="5"/>
+  </g>
+  <text x="80" y="213" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#eee4e6">FICTIONAL TV ART</text>
+</svg>

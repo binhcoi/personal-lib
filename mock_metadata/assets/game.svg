@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="240" viewBox="0 0 160 240">
+  <rect width="160" height="240" rx="9" fill="#71836a"/>
+  <path d="M0 165L160 55v185H0z" fill="#3a5544"/>
+  <path d="M0 0h160v25H0z" fill="#3a5544"/>
+  <text x="80" y="17" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#eeeacb">DEMO PLATFORM</text>
+  <text x="80" y="66" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#eeeacb">DEMO GAME</text>
+  <g fill="none" stroke="#eeeacb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M51 110h58c15 0 20 19 23 45 1 15-12 19-22 7l-8-10H58l-8 10c-10 12-23 8-22-7 3-26 8-45 23-45z"/>
+    <path d="M53 124v20M43 134h20"/>
+    <circle cx="104" cy="126" r="2"/><circle cx="116" cy="137" r="2"/>
+  </g>
+  <text x="80" y="211" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#eeeacb">FICTIONAL GAME ART</text>
+</svg>

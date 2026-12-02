@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="240" viewBox="0 0 160 240">
+  <rect width="160" height="240" fill="#537d83"/>
+  <path d="M0 0h10v240H0" fill="#23464b"/>
+  <path d="M18 12h132v216H18z" fill="none" stroke="#dbece3"/>
+  <text x="84" y="38" text-anchor="middle" font-family="serif" font-size="15" fill="#dbece3">DEMO BOOK</text>
+  <g fill="none" stroke="#dbece3" stroke-width="3" stroke-linejoin="round">
+    <path d="M83 105c-15-12-32-10-48-5v57c17-5 33-7 48 4 15-11 31-9 48-4v-57c-16-5-33-7-48 5z"/>
+    <path d="M83 105v56M45 115l26 1M45 127l26 1M95 116l25-1M95 128l25-1"/>
+  </g>
+  <text x="84" y="203" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#dbece3">FICTIONAL EDITION</text>
+</svg>

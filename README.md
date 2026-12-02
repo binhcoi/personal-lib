@@ -159,6 +159,12 @@ the catalog with the included fictional records.
 
 ## Develop and test
 
+Separate fictional Open Library, IGDB, and TMDB HTTP services cover books,
+games, films, and series. Run `.venv/bin/python -m mock_metadata` in a separate
+terminal to serve them on port 5103. Their code, fixtures, artwork, tests, endpoint
+examples, and dummy credentials are contained in [mock_metadata/](mock_metadata/README.md).
+They do not access the library database or change the catalog interface.
+
 For browser hot reload, start `.venv/bin/python -m personal_lib serve` in one
 terminal and the client in another:
 

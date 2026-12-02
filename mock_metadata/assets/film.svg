@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="240" viewBox="0 0 160 240">
+  <defs><pattern id="sprockets" width="12" height="20" patternUnits="userSpaceOnUse"><rect x="2" y="5" width="6" height="10" fill="#fff1ca"/></pattern></defs>
+  <rect width="160" height="240" fill="#76512c"/>
+  <rect x="5" y="0" width="10" height="240" fill="url(#sprockets)"/>
+  <rect x="145" y="0" width="10" height="240" fill="url(#sprockets)"/>
+  <text x="80" y="46" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="16" fill="#fff1ca">DEMO FILM</text>
+  <g fill="none" stroke="#fff1ca" stroke-width="3" stroke-linejoin="round">
+    <path d="M40 114h80v48H40zM40 114l-6-17 76-24 6 17zM54 91l13 14M78 83l13 14"/>
+  </g>
+  <text x="80" y="206" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#fff1ca">FICTIONAL POSTER</text>
+</svg>
