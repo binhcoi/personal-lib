@@ -1,0 +1,22 @@
+{
+  "name": "personal-lib-client",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "test": "node --test src/catalog/*.test.js",
+    "format": "prettier --write src vite.config.js",
+    "format:check": "prettier --check src vite.config.js"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "prettier": "^3.6.2",
+    "vite": "^7.3.0"
+  }
+}
